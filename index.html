@@ -235,6 +235,13 @@
       border-top: 1px solid #E2DAC4;
     }
     footer a { color: var(--navy); font-weight: 600; text-decoration: none; margin: 0 8px; }
+    .stats-pill {
+      display: none;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stats-pill span.sep { margin: 0 6px; }
   </style>
 </head>
 <body class="lang-hi">
@@ -258,11 +265,15 @@
       <span class="en">Secure, 100% offline digital ledger for Onion &amp; Garlic commission agents — designed to work right alongside your bahi-khata.</span>
     </p>
     <div class="cta-group">
-      <a class="btn-primary" href="https://github.com/bssdn7/aadhati-trade-ledger-app/releases/latest/download/Aadhati-Trade-Ledger.apk">
+      <a class="btn-primary"
+         data-goatcounter-click="download-apk"
+         href="https://github.com/bssdn7/aadhati-trade-ledger-app/releases/latest/download/Aadhati-Trade-Ledger.apk">
         <span class="hi">⬇ फ्री Android ऐप डाउनलोड करें (APK • ~3.3 MB)</span>
         <span class="en">⬇ Download Free Android App (APK • ~3.3 MB)</span>
       </a>
-      <a class="btn-secondary" href="https://wa.me/919810110315?text=Namaskar%2C%20Aadhati%20Trade%20Ledger%20app%20ka%20demo%20chahiye">
+      <a class="btn-secondary"
+         data-goatcounter-click="whatsapp-demo"
+         href="https://wa.me/919810110315?text=Namaskar%2C%20Aadhati%20Trade%20Ledger%20app%20ka%20demo%20chahiye">
         <span class="hi">💬 व्हाट्सऐप पर डेमो या मदद पूछें</span>
         <span class="en">💬 Ask for Demo or Help on WhatsApp</span>
       </a>
@@ -416,6 +427,17 @@
       <a href="privacy.html">Privacy Policy</a> •
       <a href="https://github.com/bssdn7/aadhati-trade-ledger-app/releases">All Releases</a>
     </p>
+    <p id="live-stats" class="stats-pill">
+      <span id="visit-wrap" style="display:none;">
+        👁️ <strong id="visit-count">0</strong>
+        <span class="hi">विज़िट्स</span><span class="en">Visits</span>
+      </span>
+      <span id="stats-sep" class="sep" style="display:none;">•</span>
+      <span id="dl-wrap" style="display:none;">
+        ⬇ <strong id="dl-count">0</strong>
+        <span class="hi">डाउनलोड्स</span><span class="en">Downloads</span>
+      </span>
+    </p>
   </footer>
 
   <script>
@@ -430,7 +452,48 @@
       var saved = localStorage.getItem('atl_lang');
       if (saved === 'en' || saved === 'hi') setLang(saved);
     } catch (e) {}
+
+    (function loadStats() {
+      var hasVisits = false;
+      var hasDownloads = false;
+
+      function updateVisibility() {
+        if (hasVisits || hasDownloads) {
+          document.getElementById('live-stats').style.display = 'block';
+        }
+        document.getElementById('stats-sep').style.display = (hasVisits && hasDownloads) ? 'inline' : 'none';
+      }
+
+      fetch('https://api.github.com/repos/bssdn7/aadhati-trade-ledger-app/releases')
+        .then(function(r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function(releases) {
+          var total = 0;
+          releases.forEach(function(rel) {
+            (rel.assets || []).forEach(function(a) { total += (a.download_count || 0); });
+          });
+          document.getElementById('dl-count').textContent = total.toLocaleString('en-IN');
+          document.getElementById('dl-wrap').style.display = 'inline';
+          hasDownloads = true;
+          updateVisibility();
+        })
+        .catch(function() {});
+
+      fetch('https://aadhati.goatcounter.com/counter/TOTAL.json')
+        .then(function(r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function(data) {
+          if (data && data.count) {
+            document.getElementById('visit-count').textContent = data.count;
+            document.getElementById('visit-wrap').style.display = 'inline';
+            hasVisits = true;
+            updateVisibility();
+          }
+        })
+        .catch(function() {});
+    })();
   </script>
+
+  <script data-goatcounter="https://aadhati.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,1 @@
+# aadhati-trade-ledger-app

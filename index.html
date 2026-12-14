@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aadhati Trade Ledger — प्याज़ और लहसुन आढ़तियों का ऑफलाइन खाता</title>
-  <meta name="description" content="100% ऑफलाइन और फ्री Android ऐप — मण+किलो प्याज़ बिलिंग, मल्टी-लॉट हिंदी PDF बिल + UPI QR, किसान पट्टी, रोकड़ और लॉट मुनाफ़ा रिपोर्ट।" />
+  <title>Aadhati Trade Ledger — Offline Onion & Garlic Mandi Khata</title>
+  <meta name="description" content="100% Offline & Free Android App for Onion and Garlic Commission Agents — Mann+Kg billing, Combined Hindi/English PDF + UPI QR, Farmer Patti, Rokar & Lot Profit." />
   <style>
     :root {
       --navy: #0D1B2A;
@@ -23,11 +23,56 @@
       color: var(--text);
       line-height: 1.55;
     }
+
+    /* Language Toggle Rules */
+    body.lang-hi .en { display: none !important; }
+    body.lang-en .hi { display: none !important; }
+
+    .lang-bar {
+      background: #09131E;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(224, 173, 59, 0.3);
+    }
+    .lang-label {
+      color: #A8B6C8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--navy-light);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #E8EEF5;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
     .hero {
       background: linear-gradient(180deg, var(--navy) 0%, #132539 100%);
       color: #fff;
       text-align: center;
-      padding: 36px 20px 42px;
+      padding: 28px 20px 42px;
       border-bottom: 4px solid var(--gold);
     }
     .logo-wrap {
@@ -122,7 +167,7 @@
       font-size: 13px;
       box-shadow: 0 2px 8px rgba(13, 27, 42, 0.06);
     }
-    .trust-pill strong { display: block; color: var(--navy); font-size: 13.5px; }
+    .trust-pill strong { display: block; color: var(--navy); font-size: 13.5px; margin-bottom: 2px; }
     h2 {
       font-size: 20px;
       color: var(--navy);
@@ -192,7 +237,15 @@
     footer a { color: var(--navy); font-weight: 600; text-decoration: none; margin: 0 8px; }
   </style>
 </head>
-<body>
+<body class="lang-hi">
+
+  <nav class="lang-bar" aria-label="Language selector">
+    <span class="lang-label">भाषा / Language:</span>
+    <div class="lang-switch">
+      <button id="btn-hi" class="lang-btn active" type="button" onclick="setLang('hi')">हिन्दी</button>
+      <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
 
   <header class="hero">
     <div class="logo-wrap">
@@ -200,82 +253,159 @@
     </div>
     <div class="badge">100% OFFLINE • FREE ANDROID APP</div>
     <h1>Aadhati Trade Ledger</h1>
-    <p class="sub">प्याज़ और लहसुन आढ़तियों का सुरक्षित, ऑफलाइन डिजिटल खाता — बही-खाते के साथ आसानी से चलाएँ।</p>
+    <p class="sub">
+      <span class="hi">प्याज़ और लहसुन आढ़तियों का सुरक्षित, ऑफलाइन डिजिटल खाता — बही-खाते के साथ आसानी से चलाएँ।</span>
+      <span class="en">Secure, 100% offline digital ledger for Onion &amp; Garlic commission agents — designed to work right alongside your bahi-khata.</span>
+    </p>
     <div class="cta-group">
       <a class="btn-primary" href="https://github.com/bssdn7/aadhati-trade-ledger-app/releases/latest/download/Aadhati-Trade-Ledger.apk">
-        ⬇ फ्री Android ऐप डाउनलोड करें (APK • ~3 MB)
+        <span class="hi">⬇ फ्री Android ऐप डाउनलोड करें (APK • ~3.3 MB)</span>
+        <span class="en">⬇ Download Free Android App (APK • ~3.3 MB)</span>
       </a>
       <a class="btn-secondary" href="https://wa.me/919810110315?text=Namaskar%2C%20Aadhati%20Trade%20Ledger%20app%20ka%20demo%20chahiye">
-        💬 व्हाट्सऐप पर डेमो या मदद पूछें
+        <span class="hi">💬 व्हाट्सऐप पर डेमो या मदद पूछें</span>
+        <span class="en">💬 Ask for Demo or Help on WhatsApp</span>
       </a>
     </div>
-    <p class="meta-note">Version 1.0 • Android 8.0+ • No Login • No Ads • Google Play Store Listing Coming Soon</p>
+    <p class="meta-note">
+      <span class="hi">Version 1.0 • Android 8.0+ • बिना लॉगिन • बिना विज्ञापन • Play Store लिस्टिंग जल्द</span>
+      <span class="en">Version 1.0 • Android 8.0+ • No Login • No Ads • Google Play Store Listing Coming Soon</span>
+    </p>
   </header>
 
   <main class="container">
 
     <section class="trust-bar">
       <div class="trust-pill">
-        <strong>🔒 100% ऑफलाइन</strong>
-        बिना इंटरनेट / एयरप्लेन मोड में भी चलता है
+        <strong>
+          <span class="hi">🔒 100% ऑफलाइन</span>
+          <span class="en">🔒 100% Offline</span>
+        </strong>
+        <span class="hi">बिना इंटरनेट / एयरप्लेन मोड में भी चलता है</span>
+        <span class="en">Works without internet — even in Airplane Mode</span>
       </div>
       <div class="trust-pill">
-        <strong>🚫 कोई लॉगिन या सर्वर नहीं</strong>
-        पूरा डेटा सिर्फ़ आपके फ़ोन में रहता है
+        <strong>
+          <span class="hi">🚫 कोई लॉगिन या सर्वर नहीं</span>
+          <span class="en">🚫 No Login, No Server</span>
+        </strong>
+        <span class="hi">पूरा डेटा सिर्फ़ आपके फ़ोन में रहता है</span>
+        <span class="en">All trade records stay strictly on your own phone</span>
       </div>
       <div class="trust-pill">
-        <strong>📒 बही-खाता फ्रेंडली</strong>
-        मुनीम जी का लिखने का समय आधा करे
+        <strong>
+          <span class="hi">📒 बही-खाता फ्रेंडली</span>
+          <span class="en">📒 Register Friendly</span>
+        </strong>
+        <span class="hi">मुनीम जी का लिखने का समय आधा करे</span>
+        <span class="en">Cuts your munim's daily writing time in half</span>
       </div>
       <div class="trust-pill">
-        <strong>💰 बिल्कुल फ्री</strong>
-        कोई छिपा चार्ज या सब्सक्रिप्शन नहीं
+        <strong>
+          <span class="hi">💰 बिल्कुल फ्री</span>
+          <span class="en">💰 100% Free</span>
+        </strong>
+        <span class="hi">कोई छिपा चार्ज या सब्सक्रिप्शन नहीं</span>
+        <span class="en">No hidden charges or monthly subscriptions</span>
       </div>
     </section>
 
     <section class="section">
-      <h2>मुख्य सुविधाएँ • Key Features</h2>
+      <h2>
+        <span class="hi">मुख्य सुविधाएँ • Key Features</span>
+        <span class="en">Key Features</span>
+      </h2>
       <div class="card">
-        <h3>⚖️ MANN + KG BILLING (मण + किलो सीधा हिसाब)</h3>
-        <p>प्याज़ का वज़न सीधे 40 kg मण + किलो में और लहसुन किलो में डालें। जोड़-घटाव की छोटी गलतियाँ पूरी तरह खत्म।</p>
+        <h3>
+          <span class="hi">⚖️ MANN + KG BILLING (मण + किलो सीधा हिसाब)</span>
+          <span class="en">⚖️ Mann + Kg Billing (40 kg Standard)</span>
+        </h3>
+        <p>
+          <span class="hi">प्याज़ का वज़न सीधे 40 kg मण + किलो में और लहसुन किलो में डालें। जोड़-घटाव की छोटी गलतियाँ पूरी तरह खत्म।</span>
+          <span class="en">Enter onion weights directly in 40 kg Mann + Kg and garlic in Kg. Zero manual calculation or rounding mistakes during morning rush.</span>
+        </p>
       </div>
       <div class="card">
-        <h3>🧾 COMBINED PDF + UPI QR (पक्का हिंदी बिल)</h3>
-        <p>एक ही खरीदार के 3–4 अलग लॉट का एक साथ साफ हिंदी/अंग्रेज़ी PDF बिल और UPI QR कोड 10 सेकंड में व्हाट्सऐप पर भेजें।</p>
+        <h3>
+          <span class="hi">🧾 COMBINED PDF + UPI QR (पक्का हिंदी बिल)</span>
+          <span class="en">🧾 Combined Multi-Lot PDF + UPI QR</span>
+        </h3>
+        <p>
+          <span class="hi">एक ही खरीदार के 3–4 अलग लॉट का एक साथ साफ हिंदी/अंग्रेज़ी PDF बिल और UPI QR कोड 10 सेकंड में व्हाट्सऐप पर भेजें।</span>
+          <span class="en">Merge 3–4 lots sold to the same buyer into one crisp Hindi or English PDF invoice with a built-in UPI QR code and share on WhatsApp in 10 seconds.</span>
+        </p>
       </div>
       <div class="card">
-        <h3>📒 ONE ENTRY, FULL KHATA (1 एंट्री, पूरा हिसाब)</h3>
-        <p>सौदा एक बार डालें — लॉट के बचे कट्टे, खरीदार खाता, किसान पट्टी और रोकड़ (गल्ला) अपने आप अपडेट हो जाते हैं।</p>
+        <h3>
+          <span class="hi">📒 ONE ENTRY, FULL KHATA (1 एंट्री, पूरा हिसाब)</span>
+          <span class="en">📒 One Entry, Complete Khata</span>
+        </h3>
+        <p>
+          <span class="hi">सौदा एक बार डालें — लॉट के बचे कट्टे, खरीदार खाता, किसान पट्टी और रोकड़ (गल्ला) अपने आप अपडेट हो जाते हैं।</span>
+          <span class="en">Record a sale once — remaining lot bags, Buyer Khata, Farmer Patti, and Rokar (cashbook) update automatically without rewriting across 4 registers.</span>
+        </p>
       </div>
       <div class="card">
-        <h3>📈 LOT PROFIT REPORT (असली मुनाफ़ा रिपोर्ट)</h3>
-        <p>रजिस्टर सिर्फ़ उधारी बताता है — यह ऐप 1 क्लिक में हर लॉट और प्रति कट्टा असली नेट प्रॉफिट या नुकसान दिखाती है।</p>
+        <h3>
+          <span class="hi">📈 LOT PROFIT REPORT (असली मुनाफ़ा रिपोर्ट)</span>
+          <span class="en">📈 Real-Time Lot Profit Report</span>
+        </h3>
+        <p>
+          <span class="hi">रजिस्टर सिर्फ़ उधारी बताता है — यह ऐप 1 क्लिक में हर लॉट और प्रति कट्टा असली नेट प्रॉफिट या नुकसान दिखाती है।</span>
+          <span class="en">Paper registers only show udhari — view your exact net profit or loss per lot and per bag in one tap, including all shop expenses.</span>
+        </p>
       </div>
     </section>
 
     <section class="section safety-box">
-      <h2>यह ऐप सुरक्षित क्यों है? (Safety Check)</h2>
+      <h2>
+        <span class="hi">यह ऐप सुरक्षित क्यों है? (Safety Check)</span>
+        <span class="en">Why This App Is Safe (Safety Check)</span>
+      </h2>
       <ul class="safety-list">
-        <li>✅ <strong>Zero Bank / SMS / Contacts Access:</strong> यह ऐप आपके मैसेज, कॉन्टैक्ट्स, लोकेशन या बैंक डिटेल्स नहीं माँगती।</li>
-        <li>✅ <strong>Airplane Mode Test:</strong> आप इसे इंटरनेट बंद करके चला सकते हैं — इससे पक्का हो जाता है कि आपका कोई भी हिसाब बाहर नहीं जाता।</li>
-        <li>✅ <strong>1-Click Backup:</strong> जब चाहें अपने पूरे खाते का बैकअप फ़ाइल अपने फ़ोन या अपने Google Drive में सेव करें।</li>
+        <li>
+          <span class="hi">✅ <strong>Zero Bank / SMS / Contacts Access:</strong> यह ऐप आपके मैसेज, कॉन्टैक्ट्स, लोकेशन या बैंक डिटेल्स नहीं माँगती।</span>
+          <span class="en">✅ <strong>Zero Bank / SMS / Contacts Access:</strong> The app never asks for your SMS, contacts, location, or banking permissions.</span>
+        </li>
+        <li>
+          <span class="hi">✅ <strong>Airplane Mode Test:</strong> आप इसे इंटरनेट बंद करके चला सकते हैं — इससे पक्का हो जाता है कि आपका कोई भी हिसाब बाहर नहीं जाता।</span>
+          <span class="en">✅ <strong>Airplane Mode Test:</strong> Switch off Wi-Fi and mobile data and use the entire app — proving your accounts never leave your phone.</span>
+        </li>
+        <li>
+          <span class="hi">✅ <strong>1-Click Backup:</strong> जब चाहें अपने पूरे खाते का बैकअप फ़ाइल अपने फ़ोन या अपने Google Drive में सेव करें।</span>
+          <span class="en">✅ <strong>1-Click Backup:</strong> Export a full local JSON backup file anytime to your phone storage or your own Google Drive.</span>
+        </li>
       </ul>
     </section>
 
     <section class="section install-steps">
-      <h2>आसानी से इंस्टॉल कैसे करें (Play Store से पहले)</h2>
+      <h2>
+        <span class="hi">आसानी से इंस्टॉल कैसे करें (Play Store से पहले)</span>
+        <span class="en">How to Install Easily (Before Play Store Launch)</span>
+      </h2>
       <p style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">
-        अभी ऐप की Google Play Store लिस्टिंग प्रोसेस में है। तब तक यह आधिकारिक GitHub लिंक से सीधे इंस्टॉल होती है:
+        <span class="hi">अभी ऐप की Google Play Store लिस्टिंग प्रोसेस में है। तब तक यह आधिकारिक GitHub लिंक से सीधे इंस्टॉल होती है:</span>
+        <span class="en">Google Play Store listing is currently in progress. Until then, install directly from this official GitHub release link:</span>
       </p>
       <ol>
-        <li>ऊपर दिए गए पीले <strong>"फ्री Android ऐप डाउनलोड करें"</strong> बटन पर टैप करें।</li>
-        <li>Chrome में <em>"File might be harmful"</em> दिखे तो घबराएँ नहीं — Play Store के बाहर की हर APK पर Android यह सामान्य चेतावनी दिखाता है। <strong>Download anyway</strong> दबाएँ।</li>
-        <li>डाउनलोड पूरा होने पर फ़ाइल खोलें → <strong>Allow from this source</strong> ऑन करें → <strong>Install</strong> पर टैप करें।</li>
+        <li>
+          <span class="hi">ऊपर दिए गए पीले <strong>"फ्री Android ऐप डाउनलोड करें"</strong> बटन पर टैप करें।</span>
+          <span class="en">Tap the gold <strong>"Download Free Android App"</strong> button at the top of this page.</span>
+        </li>
+        <li>
+          <span class="hi">Chrome में <em>"File might be harmful"</em> दिखे तो घबराएँ नहीं — Play Store के बाहर की हर APK पर Android यह सामान्य चेतावनी दिखाता है। <strong>Download anyway</strong> दबाएँ।</span>
+          <span class="en">If Chrome shows <em>"File might be harmful"</em>, don't worry — Android shows this standard alert for every APK downloaded outside Play Store. Tap <strong>Download anyway</strong>.</span>
+        </li>
+        <li>
+          <span class="hi">डाउनलोड पूरा होने पर फ़ाइल खोलें → <strong>Allow from this source</strong> ऑन करें → <strong>Install</strong> पर टैप करें।</span>
+          <span class="en">Once downloaded, open the file → turn on <strong>Allow from this source</strong> → tap <strong>Install</strong>.</span>
+        </li>
       </ol>
     </section>
 
     <section class="section maker-box">
-      <strong>मंडी भाई द्वारा मंडी भाइयों के लिए निर्मित:</strong> यह ऐप किसी बाहर की सॉफ्टवेयर कंपनी ने नहीं, बल्कि प्याज़-लहसुन के अपने दैनिक आढ़त के काम के अनुभव से बनाई गई है। किसी भी सुझाव या नए फीचर के लिए ऊपर दिए गए व्हाट्सऐप बटन से सीधे संपर्क करें।
+      <span class="hi"><strong>मंडी भाई द्वारा मंडी भाइयों के लिए निर्मित:</strong> यह ऐप किसी बाहर की सॉफ्टवेयर कंपनी ने नहीं, बल्कि प्याज़-लहसुन के अपने दैनिक आढ़त के काम के अनुभव से बनाई गई है। किसी भी सुझाव या नए फीचर के लिए ऊपर दिए गए व्हाट्सऐप बटन से सीधे संपर्क करें।</span>
+      <span class="en"><strong>Built by a Mandi Trader, for Mandi Traders:</strong> This app wasn't built by an outside software agency—it was crafted from real daily onion and garlic commission trade experience. Tap the WhatsApp button above anytime for suggestions or feature requests.</span>
     </section>
 
   </main>
@@ -287,6 +417,20 @@
       <a href="https://github.com/bssdn7/aadhati-trade-ledger-app/releases">All Releases</a>
     </p>
   </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      try { localStorage.setItem('atl_lang', lang); } catch (e) {}
+    }
+    try {
+      var saved = localStorage.getItem('atl_lang');
+      if (saved === 'en' || saved === 'hi') setLang(saved);
+    } catch (e) {}
+  </script>
 
 </body>
 </html>
